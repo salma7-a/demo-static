@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaaS privé · Proxmox · Terraform · Flask</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav><b>☁ MiniPaaS</b><a href="#fonctions">Fonctions</a><a href="#etapes">Fonctionnement</a><a href="#stack">Technologies</a></nav>
+  <div class="hero-in">
+    <p class="tag">Projet de fin d’études · GLSI</p>
+    <h1>Déployez une application<br>depuis un simple lien GitHub</h1>
+    <p class="sub">Une plateforme PaaS privée, automatique et 100 % open source, hébergée sur Proxmox.</p>
+    <pre class="term" id="term" aria-label="Exemple de déploiement"></pre>
+  </div>
+</header>
+
+<main>
+<section id="fonctions" class="reveal">
+  <h2>Ce que fait la plateforme</h2>
+  <div class="grid">
+    <article><span>⚙️</span><h3>Infrastructure automatique</h3><p>Terraform crée le conteneur LXC ou la machine virtuelle sur Proxmox.</p></article>
+    <article><span>🔍</span><h3>Détection du framework</h3><p>Django, Flask, Node.js, Laravel ou site statique, reconnu automatiquement.</p></article>
+    <article><span>🔐</span><h3>Sécurisée</h3><p>Entrées validées, jeton API protégé, application isolée sous un utilisateur dédié.</p></article>
+    <article><span>⏱️</span><h3>Durée de vie</h3><p>Les applications expirent d’elles-mêmes pour économiser les ressources.</p></article>
+    <article><span>🔄</span><h3>Mise à jour continue</h3><p>Un nouveau commit sur GitHub déclenche le redéploiement.</p></article>
+    <article><span>📊</span><h3>Suivi en direct</h3><p>Statut, adresse et journal Terraform visibles dans l’interface.</p></article>
+  </div>
+</section>
+
+<section id="etapes" class="reveal">
+  <h2>Comment ça marche</h2>
+  <ol class="steps">
+    <li><b>1</b><div><h3>Formulaire</h3><p>L’utilisateur saisit l’URL GitHub et choisit la taille.</p></div></li>
+    <li><b>2</b><div><h3>Validation Flask</h3><p>Le backend contrôle les champs et réserve une adresse IP libre.</p></div></li>
+    <li><b>3</b><div><h3>Terraform</h3><p>La machine est créée dans Proxmox, puis configurée par SSH.</p></div></li>
+    <li><b>4</b><div><h3>Mise en ligne</h3><p>Nginx sert l’application, un test de santé confirme qu’elle répond.</p></div></li>
+  </ol>
+</section>
+
+<section id="stack" class="reveal">
+  <h2>Technologies</h2>
+  <div class="chips"><span>Proxmox VE</span><span>Terraform</span><span>Flask</span><span>Nginx</span><span>systemd</span><span>Bash</span><span>LXC</span><span>GitHub</span></div>
+</section>
+</main>
+
+<footer>Réalisé par <b>Ton Nom</b> · Encadré par Pr. Nom · <span id="year"></span></footer>
+<script src="script.js"></script>
+</body>
+</html>
